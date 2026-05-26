@@ -1,0 +1,91 @@
+## test granularité mensuelle par defaut si la période n'est pas reconu ou si aucune période n'est sélectionnée
+# En suite les autres granulqrité à tester sont annuel et quotidien respectivement pour l'anlyse annuelle et journalière 
+
+curl -X GET "http://127.0.0.1:8000/api/ai/analytics/profitability?types_analyses=mensuel"
+Accept: application/json
+Content-Type: application/json
+
+### Test de l'analyse annuelle
+curl -X GET "http://127.0.0.1:8000/api/ai/analytics/profitability?types_analyses=annuel"
+Accept: application/json
+Content-Type: application/json
+
+### Test de l'analyse quotidienne
+curl -X GET "http://127.0.0.1:8000/api/ai/analytics/profitability?types_analyses=quotidien"
+Accept: application/json
+Content-Type: application/json
+
+### Test 1 : Envoi d'un petit colis (Électronique) de Goma à Beni en Camion
+POST http://127.0.0.1:8000/api/ai/predict-fare
+Content-Type: application/json
+
+{
+  "distance_km": 355.0,
+  "latitude_depart": -1.6715,
+  "longitude_depart": 29.2245,
+  "latitude_arrivee": 0.4915,
+  "longitude_arrivee": 29.4731,
+  "type_vehicule": "camion",
+  "mode_transport": "colis",
+  "poids_kg": 0.2,
+  "type_colis": "electronique"
+}
+
+###
+
+### Test 2 : Course Privée standard (Louage complet du véhicule)
+POST http://127.0.0.1:8000/api/ai/predict-fare
+Content-Type: application/json
+
+{
+  "distance_km": 355.0,
+  "latitude_depart": -1.6715,
+  "longitude_depart": 29.2245,
+  "latitude_arrivee": 0.4915,
+  "longitude_arrivee": 29.4731,
+  "type_vehicule": "moto",
+  "mode_transport": "prive",
+  "poids_kg": 0.0,
+  "type_colis": "autre"
+}
+
+### Test de l'optimisation de tournée avec Google OR-Tools (Simulation Goma)
+POST http://127.0.0.1:8000/api/ai/optimize-router
+Content-Type: application/json
+
+{
+  "point_depart": {
+    "id": 0,
+    "lat": -1.6715,
+    "lng": 29.2245
+  },
+  "points_livraison": [
+    {
+      "id": 101,
+      "lat": -1.6420,
+      "lng": 29.2310
+    },
+    {
+      "id": 102,
+      "lat": -1.6750,
+      "lng": 29.2010
+    },
+    {
+      "id": 103,
+      "lat": -1.6680,
+      "lng": 29.2270
+    }
+  ]
+}
+
+### Test de la Maintenance Prédictive (Modèle Adaptatif Flotte Motoka)
+POST http://127.0.0.1:8000/api/ai/predict-maintenance
+Content-Type: application/json
+
+{
+  "kilometrage_actuel": 38500.0,
+  "age_vehicule_mois": 24,
+  "dernier_entretien_jours": 45,
+  "type_vehicule": "bus",
+  "condition_route": "difficile"
+}
