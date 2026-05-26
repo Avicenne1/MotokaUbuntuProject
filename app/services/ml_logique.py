@@ -165,7 +165,7 @@ def predire_prochaine_maintenance(
         cause = "Kilométrage critique atteint" if jours_restants_km < jours_restant_temps else "Limite de temps atteinte"
 
     if jours_avant_panne <= 3 or dernier_entretien_jours > config["jours_max"]:
-        niveau_alerte = "Critique"
+        niveau_alerte = "CRITIQUE"
     elif jours_avant_panne <= 14:
         niveau_alerte = "ATTENTION"
     else : 
